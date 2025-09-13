@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "AuthenTec",
+  "version": "1.0.0",
+  "description": "Detect and highlight misinformation on any webpage using AI analysis",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "TruthGuard - Analyze Page"
+  }
+}
